@@ -1,86 +1,49 @@
-# Thomas-1
-#include <stdio.h>
+import java.io.*;
 
-#if defined(_WIN32) || defined(_WIN64)
-    #include <windows.h>
-    #define sleep_ms(ms) Sleep(ms)
-#else
-    #include <unistd.h>
-    #define sleep_ms(ms) usleep((ms) * 1000)
-#endif
+class Emp
+{
+    String name;
+    int salary;
 
-void print_full_heart() {
-    printf("\n");
-    printf("   *****       *****   \n");
-    printf(" ********     ********  \n");
-    printf("**********   ********** \n");
-    printf("*********************** \n");
-    printf(" *********************  \n");
-    printf("  *******************   \n");
-    printf("    ***************     \n");
-    printf("      ***********       \n");
-    printf("        *******         \n");
-    printf("          ***           \n");
-    printf("           *            \n");
-    printf("❤️ I Love You! ❤️\n");
-    printf("\n");
+    void methodEmp()
+    {
+        System.out.println("Employee Name : " + name);
+        System.out.println("Salary : " + salary);
+    }
 }
 
-void print_broken_heart() {
-    printf("\n");
-    printf("   ***  **     **  ***   \n");
-    printf("  ****   **   **   ****  \n");
-    printf(" *****    ** **    ***** \n");
-    printf("  *****    ***    *****  \n");
-    printf("   *****   * *   *****   \n");
-    printf("    ****  *   *  ****    \n");
-    printf("      ** *     * **      \n");
-    printf("        *       *        \n");
-    printf("💔 I Love You still! 💔\n");
-    printf("\n");
-}
+class Dept extends Emp
+{
+    String department;
 
-int main() {
-    char name[50];
-    char choice;
-
-    printf("========================================\n");
-    printf("       INITIALIZING CONNECTION...      \n");
-    printf("========================================\n\n");
-    sleep_ms(1000);
-
-    printf("Enter your name: ");
-    scanf("%49s", name);
-    printf("\nProcessing core feelings for %s...", name);
-    sleep_ms(1500);
-    printf("\n\n");
-
-    printf("Hey %s, I have a confession to make...\n", name);
-    sleep_ms(1000);
-    printf("You are my today and all of my tomorrows.\n");
-    sleep_ms(1000);
-    printf("From the moment I met you, I knew you were my forever.\n");
-    sleep_ms(1500);
-
-    printf(">>> WILL YOU BE MY PARTNER? (Y/N): ");
-    scanf(" %c", &choice);
-
-    if (choice == 'Y' || choice == 'y') {
-        print_full_heart();
-        printf("========================================\n");
-        printf("         SUCCESS: STATUS 200 OK         \n");
-        printf("========================================\n");
-        printf("  I Love You! :) Together forever.      \n");
-        printf("========================================\n");
-    } else {
-        print_broken_heart();
-        printf("========================================\n");
-        printf("       ERROR 404: HEART NOT FOUND       \n");
-        printf("========================================\n");
-        printf("  Segmentation Fault: My heart crashed.  \n");
-        printf("  Retrying love algorithm in background...\n");
-        printf("========================================\n");
+    void methodDept()
+    {
+        System.out.println("Department : " + department);
     }
 
-    return 0;
+    public static void main(String args[]) throws Exception
+    {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        Dept obj = new Dept();
+
+        System.out.print("Enter Employee Name : ");
+        obj.name = br.readLine();
+
+        System.out.print("Enter Department : ");
+        obj.department = br.readLine();
+
+        obj.salary = 15000;
+
+        System.out.println("\nEmployee Details");
+
+        obj.methodEmp();       // calling super class method
+        obj.methodDept();      // calling local method
+
+        obj.salary = obj.salary + 1000;
+
+        System.out.println("\nDasara Vacation");
+        System.out.println("Hike : 1000");
+        System.out.println("New Salary : " + obj.salary);
+    }
 }
